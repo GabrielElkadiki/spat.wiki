@@ -4,4 +4,4 @@ This tool aims to analyze daily stock price information (Open, Close) from previ
 
 Project utilizes a collection of functions to manipulate raw stock market data into probabilities, changes in price over time and maximum increases and decreases on specific dates/months/years or in the whole sample data. 
 
-GUI is being currently worked on in PyQt5 to call specific functions and display results with better visuals (Plots, Charts etc.) 
+A GUI has been implemented in PyQt5 to call specific functions and display results in text but planning to add better visuals (Plots, Charts etc..) 
