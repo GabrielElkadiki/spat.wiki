@@ -4,4 +4,5 @@ Type: Package
 
 Contents:
 functions.py: The collection of data extraction, math and organizational functions that produce and manipulate the raw data.
+
 qtGUI.py: The GUI the user interacts with, manipulated from main.py outside of package
