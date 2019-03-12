@@ -21,3 +21,13 @@ This function is used to find the maximum percentage change in one day from open
 monthly_max_delta():
 This function returns the maximum delta increase and decrease in all months of the global data_list.
 
+convert_price_to_delta():
+This function adds the delta value to the global data_list making the data_list 4 values wide (date, open, close, delta)
+
+calculate_price_delta(start_date, stop_date):
+This function calculates the percentage change from the start date's open to the stop_date's close. It will adjust the start and stop dates forward by up to 4 days in order to account for weekends and holidays where data is absent. It returns the adjusted or given start and stop dates, the start and stop prices and the percentage change between these dates. Function will also ensure the given dates are within the data_list and return if invalid dates are given.
+
+produce_final_data(API_URL, data):
+
+
+reset():
