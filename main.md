@@ -1,0 +1,1 @@
+The 'main.py' imports the GUI and functionality files and simply links the functionality to the GUI. It lists the initial settings to be applied to the GUI and links the Qt objects to the specified functions within 'functions.py'. It also controls which objects are accessible based on various conditions (No values can be calculated before data is reset). 
