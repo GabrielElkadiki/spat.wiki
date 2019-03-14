@@ -3,11 +3,8 @@ The 'functions.py' file is designed to be imported by 'main.py' in order to do t
 get_date_today_plus_num_days(num_days):
 This function will use 'datetime' to create a new date with today's values and add 'num_days' to it.
 
-get_current_raw_data(API_URL, param):
-This function takes the API URL and parameters for the data requested. It uses these inputs to preform a request from Alpha Vantage. The function then formats the data and returns the raw_recent_data list and keys to access the desired data. 
-
-extract_data(raw_recent_data, keys):
-This function pulls data from the Historical Data Excel file and combines it with the raw_recent_data list. It then returns the full data list which is then assigned to the global data_list
+get_data(API_URL, param, symbol):
+This function prepares the date for analysis. It will avoid calling the API unless the data is out of date or the historical data doesn't exist yet. It will also streamline standard stock CSV files to remove currently unused data such as volume, high and low. It updates the global data_list after combining the API and Historical data (if Historical data is out of date or non-existent) and then uses the global data_list to update the Historical Data file so future uses are faster and more efficient. This function also determines if the stock symbol is valid or not and create new CSVs if a specified valid symbol is provided. 
 
 get_year_span():
 This function uses the global data_list to return a list of years that the data_list covers. It assumes is without any full year gaps.
@@ -27,7 +24,5 @@ This function adds the delta value to the global data_list making the data_list 
 calculate_price_delta(start_date, stop_date):
 This function calculates the percentage change from the start date's open to the stop_date's close. It will adjust the start and stop dates forward by up to 4 days in order to account for weekends and holidays where data is absent. It returns the adjusted or given start and stop dates, the start and stop prices and the percentage change between these dates. Function will also ensure the given dates are within the data_list and return if invalid dates are given.
 
-produce_final_data(API_URL, data):
-
-
-reset():
+reset(symbol):
+This function holds the API URL, parameters for the get requests. It calls the get_data function with the specified stock symbol in order to populate or update the global data_list. It also formats the data_list for display within the GUI.
