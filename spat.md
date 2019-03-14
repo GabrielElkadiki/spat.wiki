@@ -1,4 +1,4 @@
-back_end stores the program's python modules that the main.py file imports for use. 
+spat stores the program's python modules that the main.py file imports for use. 
 
 Type: Package
 
